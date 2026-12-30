@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="HierachAI org-hierarchy agent network: an open agentic website where each leadership role has its own AI agent. Questions go down the reporting line; sourced, validated summaries come back up. Fictional hospital sample data.">
+    <title>HierachAI Org Agents · Open Agentic Web demo</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#">Hierach<span>AI</span> <small>Org Agents</small></a>
+      <nav aria-label="Main navigation">
+        <a href="#org">Org chart</a>
+        <a href="#inbox">Questions</a>
+        <a href="#assistant">Ask the agents</a>
+        <a href="#for-agents">For agent sites</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">An open agentic website · Open Agentic Web Challenge entry</p>
+        <h1 id="welcome">A digital twin of your organisation,<br>where every answer comes with a name.</h1>
+        <p class="lead">Every leadership role has its own AI agent. A question goes <strong>down</strong> the reporting line, each department-head agent reads only what its own team wrote, and a <strong>sourced, validated</strong> summary comes back <strong>up</strong>. The whole agent network is a public file that runs in your browser.</p>
+        <p id="demo-note" class="demo-note">Demo with fictional sample data: <strong>Tamarind Grove Community Hospital</strong> does not exist. Questions you send stay in this browser.</p>
+        <ol class="how">
+          <li><b>Down</b><span>The leader's desk agent sends the question to the department-head agents it is allowed to ask.</span></li>
+          <li><b>Read</b><span>Each head agent reads only its own department's reports. The page code refuses anything outside the viewer's reporting line.</span></li>
+          <li><b>Up</b><span>Heads return short summaries with source ids. The desk agent checks every id against the record before answering.</span></li>
+        </ol>
+      </section>
+
+      <section id="org" class="panel" aria-labelledby="org-heading">
+        <div class="panel-head">
+          <h2 id="org-heading">Org chart and latest reports</h2>
+          <label class="viewer">Viewing as
+            <select id="viewer" aria-describedby="viewer-note"></select>
+          </label>
+        </div>
+        <p id="viewer-note" class="muted"></p>
+        <p id="page-notice" class="notice" role="status" hidden></p>
+        <div id="org-chart" class="chart"></div>
+        <noscript>Please enable JavaScript to see the org chart and talk to the agents.</noscript>
+      </section>
+
+      <section id="inbox" class="panel" aria-labelledby="inbox-heading">
+        <div class="panel-head">
+          <h2 id="inbox-heading">Questions down the line</h2>
+          <button id="reset-demo" type="button" class="link-button">Clear demo questions</button>
+        </div>
+        <p class="muted">A question can go only to someone below the viewer. Only the person asked can reply: agents never answer for a person. To play that person, type their reply here.</p>
+        <ul id="inbox-list" class="inbox"></ul>
+        <form id="ask-form" class="ask-form">
+          <label for="ask-to">Ask</label>
+          <select id="ask-to"></select>
+          <label for="ask-text">Question</label>
+          <input id="ask-text" maxlength="400" autocomplete="off" placeholder="e.g. Is the Thursday night shift covered now?">
+          <label for="ask-hours">Due in (hours)</label>
+          <input id="ask-hours" type="number" min="1" max="168" value="48">
+          <button type="submit">Send question</button>
+          <span id="ask-error" class="form-error" role="alert"></span>
+        </form>
+      </section>
+
+      <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the agents</h2>
+        <p>Try: <em>"Give me a hospital-wide status brief for today, with sources."</em> Then switch <b>Viewing as</b> to the Head of Nursing and ask again: the Medical and Operations agents are no longer allowed to answer.</p>
+        <p class="assistant-note">Your messages and the reports the agents read go to the LLM provider you choose in <b>⚙ AI model settings</b>. Your key stays in this browser and is sent only to that provider. You confirm every question before it is sent.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <details class="assistant-settings">
+            <summary>⚙ AI model settings (bring your own key)</summary>
+            <div data-ns-slot="settings"></div>
+          </details>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="for-agents" class="panel" aria-labelledby="agents-heading">
+        <h2 id="agents-heading">For other agent sites</h2>
+        <p>This site follows the Worldwide Agentic Web MVP spec. Its agent network is public data that any conforming browser runtime can load and run on its own visitor's model:</p>
+        <ul class="files">
+          <li><a href="agent-manifest.json">agent-manifest.json</a> – the site manifest (network, front agent, router, peer policy, actions)</li>
+          <li><a href="hierachai_org_network.network.json">hierachai_org_network.network.json</a> – the resolved network definition (4 agents)</li>
+          <li><a href="hierachai_org_network.hocon">hierachai_org_network.hocon</a> – the HOCON source</li>
+          <li><a href="links.json">links.json</a> – peer-network link map</li>
+        </ul>
+        <p>Network URL to call: <code id="network-url">./hierachai_org_network</code></p>
+        <p class="muted">When another agent site calls this network, its agents run in that site's browser and get only what an outsider may see: the reporting line and the reports each team marked public (free ICU beds, visiting hours, parking). Internal reports never leave this page.</p>
+      </section>
+    </main>
+    <footer>
+      <p>HierachAI Technologies Pvt Ltd · Andhra Pradesh, India · Patent application IN 202541123659 (published, pending) · <a href="https://hierachai.com">hierachai.com</a></p>
+      <p>Browser runtime: the Open Agentic Web reference runtime (Apache 2.0, see <a href="runtime/LICENSE.txt">runtime/LICENSE.txt</a>). Fictional sample data only.</p>
+    </footer>
+    <script type="module">
+      const url = document.querySelector("#network-url");
+      if (url) { url.textContent = new URL("hierachai_org_network", document.baseURI).href; }
+    </script>
+  </body>
+</html>

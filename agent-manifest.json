@@ -1,0 +1,85 @@
+{
+  "brand": "HierachAI Org Agents",
+  "networks": [
+    {
+      "name": "hierachai_org_network",
+      "front_man": "leader_desk_agent",
+      "hocon": "./hierachai_org_network.network.json",
+      "description": "Ask a fictional hospital's leadership agents: questions go down the reporting line, and sourced, validated summaries come back up.",
+      "tags": [
+        "agentified-website",
+        "org-hierarchy",
+        "multi-agent",
+        "role-based-permissions",
+        "hierachai"
+      ],
+      "sample_queries": [
+        "Give me a hospital-wide status brief for today, with sources.",
+        "Is any team waiting on another department right now?",
+        "What did the ICU report about ventilators?",
+        "Ask the Maternity Ward B charge nurse whether the oxytocin stock is enough for the weekend. Due in 24 hours.",
+        "Can you approve overtime pay for the nurses who covered Thursday night?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other agent sites may call this network; they get only the public reads shared by bridge/bridge-actions.js."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "hierachai_org_network",
+    "front_man": "leader_desk_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5c63"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "hierachai_org_network",
+        "front_man": "leader_desk_agent",
+        "aliases": [
+          "hierachai_org_network",
+          "leader_desk_agent"
+        ],
+        "url": "hierachai_org_network"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_org_overview",
+      "read_medical_reports",
+      "read_nursing_reports",
+      "read_operations_reports",
+      "verify_sources",
+      "send_question"
+    ]
+  }
+}

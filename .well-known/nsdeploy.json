@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hierachai_org_network",
+      "front_man": "leader_desk_agent",
+      "aliases": [
+        "hierachai_org_network",
+        "leader_desk_agent"
+      ],
+      "url": "hierachai_org_network"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
