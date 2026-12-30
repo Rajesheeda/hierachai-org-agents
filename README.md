@@ -109,7 +109,8 @@ the public agent files need. `.nojekyll` keeps the `.well-known/` folder.
 
 ## License
 
-The site code is © 2026 HierachAI Technologies Pvt Ltd, released under the Apache License
-2.0. `runtime/` and the files built from the agentify-website templates (`site.js`, the
-test stand-ins in `tests/`, `bridge/action-bridge.html`) come from the agentic-web
-repository under Apache 2.0; see `runtime/LICENSE.txt`.
+The site code is © 2026 HierachAI Technologies Pvt Ltd, released under the MIT License
+(see `LICENSE`). Third-party code keeps its own licence: `runtime/` and the parts built
+from the agentify-website templates (`site.js`, the test stand-ins in `tests/`,
+`bridge/action-bridge.html`) come from the agentic-web repository under the Apache
+License 2.0; see `runtime/LICENSE.txt`.
